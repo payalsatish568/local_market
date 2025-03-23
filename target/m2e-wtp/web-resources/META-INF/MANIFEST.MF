@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Built-By: HP
+Build-Jdk: 21.0.3
+Implementation-Title: Online Grocery
+Implementation-Version: 1.0.0-SNAPSHOT
+Implementation-Vendor-Id: org.softuni
+Implementation-URL: https://projects.spring.io/spring-boot/#/spring-boot
+ -starter-parent/onlinemarket
+Created-By: Maven Integration for Eclipse
+

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<th:block>
+    <div th:replace="fragments/head.html :: head"></div>
+</th:block>
+
+<body>
+
+<th:block>
+    <div th:replace="fragments/header.html :: header"></div>
+</th:block>
+
+<main>
+    <div class="jumbotron bg-transparent w-75 m-auto">
+        <h1 class="d-inline-block brush-script">Users List</h1>
+        <div class="row search float-right pr-2">
+            <div class="col-8 pl-0">
+                <input type="text" th:name="username" id="inputUsername"
+                       class="form-control d-inline-block"
+                       placeholder="Username..."
+                       oninput="validateSearchInput(this)" />
+            </div>
+            <div class="col-md-4 pl-0">
+                <button class="btn btn-info brush-script" onclick="findUserByUsername()">
+                    <i class="fas fa-search"></i> Find
+                </button>
+            </div>
+        </div>
+        <hr class="hr-2 bg-dark w-100">
+        <table class="table table-hover table-bordered table-striped"></table>
+        <hr class="hr-2 bg-dark w-100">
+    </div>
+</main>
+
+<script th:src="@{/js/jquery-3.3.1.slim.min.js}"></script>
+<script th:src="@{/js/popper.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<script th:src="@{/js/header.js}"></script>
+<script th:src="@{/js/home.js}"></script>
+<script th:src="@{/js/sales.js}"></script>
+<script th:src="@{/js/users-all.js}"></script>
+<script th:src="@{/js/users-search.js}"></script>
+
+<script>
+    // Input validation for search
+    function validateSearchInput(input) {
+        const invalidChars = /[^a-zA-Z0-9]/;
+        if (invalidChars.test(input.value)) {
+            input.value = input.value.replace(invalidChars, '');
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Receipts</title>
+    <!-- Use Thymeleaf for correct path resolution -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/reset-css.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="fragments/header.html :: header"></div>
+    <main class="mt-3">
+        <h1 class="text-center text-dark">All Receipts</h1>
+        <hr class="hr-2 bg-dark w-75">
+        <table class="table table-hover w-75 mx-auto">
+            <thead>
+            <tr class="row mx-auto">
+                <th class="col-md-3 text-center">Id</th>
+                <th class="col-md-2 text-center">Fee</th>
+                <th class="col-md-2 text-center">Issued On</th>
+                <th class="col-md-3 text-center">Customer</th>
+                <th class="col-md-2 text-center">Details</th>
+            </tr>
+            </thead>
+            <tbody>
+            <th:block th:each="receipt, iter : ${receipts}">
+                <tr class="row mx-auto">
+                    <th class="col-md-3 text-center" th:text="${receipt.id}"></th>
+                    <td class="col-md-2 text-center" th:text="'₹' + ${receipt.fee}"></td>
+                    <td class="col-md-2 text-center" th:text="${receipt.issuedOn}"></td>
+                    <td class="col-md-3 text-center" th:text="${receipt.recipient.username}"></td>
+                    <td class="col-md-2 text-center">
+                        <div class="text-center">
+                            <th:block sec:authorize="hasRole('ROLE_ADMIN')">
+                                <a th:href="@{/receipts/all/details/{id}(id=${receipt.id})}"
+                                   class="btn btn-info">Details</a>
+                            </th:block>
+                            <th:block sec:authorize="!hasRole('ROLE_ADMIN')">
+                                <a th:href="@{/receipts/my/details/{id}(id=${receipt.id})}"
+                                   class="btn btn-info">Details</a>
+                            </th:block>
+                        </div>
+                    </td>
+                </tr>
+            </th:block>
+            </tbody>
+        </table>
+        <hr class="hr-2 bg-dark w-75">
+    </main>
+    
+    <!-- Include JS files with Thymeleaf -->
+    <script th:src="@{/js/jquery-3.3.1.slim.min.js}"></script>
+    <script th:src="@{/js/popper.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+    <script th:src="@{/js/header.js}"></script>
+    <script th:src="@{/js/home.js}"></script>
+    <script th:src="@{/js/all-orders.js}"></script>
+    <script th:src="@{/js/notificationHandler.js}"></script>
+  
+</body>
+</html>
