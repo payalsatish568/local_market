@@ -1,1 +1,10 @@
-"target/" 
+/target/
+*.log
+*.class
+*.jar
+*.war
+*.iml
+/.idea/
+/.mvn/
+/*.bat
+/*.sh
